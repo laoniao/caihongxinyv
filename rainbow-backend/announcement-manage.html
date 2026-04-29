@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>校园动态管理 - 彩虹心屿</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(145deg, #fff7e8 0%, #ffe6f0 100%);
+            min-height: 100vh;
+            color: #4a3b2c;
+            line-height: 1.6;
+        }
+
+        /* 顶部导航栏 */
+        .navbar {
+            background: rgba(255, 250, 240, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f8a35e, #e86f6f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-item {
+            color: #b98f72;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+        }
+
+        .nav-item:hover {
+            background: rgba(249, 199, 110, 0.2);
+            color: #6b3f26;
+        }
+
+        /* 主内容区域 */
+        .main-content {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f8a35e, #e86f6f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #f9c76e;
+            color: #6b3f26;
+        }
+
+        .btn-primary:hover {
+            background: #f8bc4a;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        /* 公告列表 */
+        .announcement-list {
+            background: rgba(255, 250, 240, 0.95);
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 200, 150, 0.3);
+        }
+
+        .announcement-item {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #f9c76e;
+            transition: all 0.3s;
+        }
+
+        .announcement-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .announcement-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .announcement-title {
+            font-weight: 600;
+            color: #6b3f26;
+            font-size: 1.2rem;
+        }
+
+        .announcement-meta {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .announcement-type {
+            padding: 0.3rem 0.8rem;
+            border-radius: 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .type-system {
+            background: rgba(249, 199, 110, 0.2);
+            color: #e08e5a;
+        }
+
+        .type-maintenance {
+            background: rgba(255, 107, 107, 0.1);
+            color: #ff6b6b;
+        }
+
+        .type-feature {
+            background: rgba(125, 165, 129, 0.2);
+            color: #7da581;
+        }
+
+        .announcement-date {
+            color: #ccaa8f;
+            font-size: 0.9rem;
+        }
+
+        .announcement-content {
+            color: #8b7355;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .announcement-actions {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        /* 模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(110, 70, 50, 0.5);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+        }
+
+        .modal-content {
+            background: #fffef8;
+            border-radius: 2rem;
+            max-width: 700px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 2rem;
+            border: 1px solid #ffd9b5;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(249, 199, 110, 0.4);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #e08e5a;
+        }
+
+        .close-modal {
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: #e08e5a;
+            background: none;
+            border: none;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #e08e5a;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ffd9b5;
+            border-radius: 1rem;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #f9c76e;
+            box-shadow: 0 0 0 3px rgba(249, 199, 110, 0.2);
+        }
+
+        textarea.form-input {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ffd9b5;
+            border-radius: 1rem;
+            background: white;
+            font-size: 1rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .main-content {
+                padding: 0 1rem;
+            }
+
+            .page-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-rainbow"></i>
+            彩虹心屿
+        </div>
+
+        <div class="nav-links">
+            <a href="home.html" class="nav-item">首页</a>
+            <a href="index.html" class="nav-item">客户端</a>
+            <a href="#" class="nav-item">关于我们</a>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="fas fa-newspaper"></i>
+                校园动态管理
+            </h1>
+            <button class="btn btn-primary" onclick="showCreateModal()">
+                <i class="fas fa-plus"></i>
+                发布动态
+            </button>
+        </div>
+
+        <!-- 动态列表 -->
+        <div class="announcement-list" id="announcementList">
+            <!-- 动态项将通过JavaScript动态加载 -->
+        </div>
+    </main>
+
+    <!-- 创建/编辑动态模态框 -->
+    <div id="announcementModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">发布动态</h2>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+
+            <form id="announcementForm">
+                <input type="hidden" id="announcementId">
+
+                <div class="form-group">
+                    <label class="form-label">动态标题</label>
+                    <input type="text" class="form-input" id="title" required placeholder="请输入动态标题">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">动态类型</label>
+                    <select class="form-select" id="type" disabled>
+                        <option value="校园动态">校园动态</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">动态内容</label>
+                    <textarea class="form-input" id="content" required placeholder="请输入动态内容"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">优先级</label>
+                    <select class="form-select" id="priority">
+                        <option value="0">普通</option>
+                        <option value="1">重要</option>
+                        <option value="2">紧急</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">动态图片</label>
+                    <input type="file" class="form-input" id="imageInput" accept="image/*">
+                    <div id="imagePreview" style="margin-top: 0.5rem; display: none;">
+                        <img id="previewImg" style="max-width: 100%; max-height: 200px; border-radius: 1rem;">
+                        <button type="button" onclick="removeImage()" style="margin-top: 0.5rem; padding: 0.4rem 0.8rem; background: #ff6b6b; color: white; border: none; border-radius: 1rem; cursor: pointer;">
+                            <i class="fas fa-times"></i> 删除图片
+                        </button>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1.5rem;">
+                    <button type="button" class="btn" style="background: white; border: 1px solid #ffd9b5;" onclick="closeModal()">取消</button>
+                    <button type="submit" class="btn btn-primary">发布动态</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // API基础URL
+        const API_BASE = '/api';
+
+        // 当前编辑的公告ID
+        let editingId = null;
+        let currentImageUrl = null;
+
+        // 检查教师身份
+        function checkTeacherAuth() {
+            const userRole = localStorage.getItem('userRole');
+            if (userRole !== 'teacher') {
+                alert('只有教师可以管理动态');
+                window.location.href = 'index.html';
+                return false;
+            }
+            return true;
+        }
+
+        // 页面加载时获取公告列表
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!checkTeacherAuth()) return;
+            loadAnnouncements();
+
+            // 图片上传预览
+            document.getElementById('imageInput').addEventListener('change', handleImageUpload);
+        });
+
+        // 加载公告列表
+        async function loadAnnouncements() {
+            try {
+                const res = await fetch(`${API_BASE}/announcements`);
+                const announcements = await res.json();
+                renderAnnouncements(announcements);
+            } catch (err) {
+                console.error('加载公告失败:', err);
+                alert('加载动态失败，请刷新页面重试');
+            }
+        }
+
+        // 渲染公告列表
+        function renderAnnouncements(announcements) {
+            const container = document.getElementById('announcementList');
+
+            // 只显示类型为"校园动态"的公告
+            const newsAnnouncements = announcements.filter(ann => ann.type === '校园动态');
+
+            if (newsAnnouncements.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: #ccaa8f;">
+                        <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <p>暂无动态</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = newsAnnouncements.map(ann => `
+                <div class="announcement-item">
+                    <div class="announcement-header">
+                        <h3 class="announcement-title">${ann.title}</h3>
+                        <div class="announcement-meta">
+                            <span class="announcement-type type-${getTypeClass(ann.type)}">${ann.type}</span>
+                            <span class="announcement-date">${formatDate(ann.created_at)}</span>
+                        </div>
+                    </div>
+                    ${ann.image_url ? `<img src="${ann.image_url}" style="max-width: 100%; max-height: 300px; border-radius: 1rem; margin-bottom: 1rem;">` : ''}
+                    <p class="announcement-content">${ann.content}</p>
+                    <div class="announcement-actions">
+                        <button class="btn" style="background: rgba(249, 199, 110, 0.1); color: #e08e5a;" onclick="editAnnouncement(${ann.id})">
+                            <i class="fas fa-edit"></i> 编辑
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteAnnouncement(${ann.id})">
+                            <i class="fas fa-trash"></i> 删除
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 获取类型对应的CSS类
+        function getTypeClass(type) {
+            const typeMap = {
+                '校园动态': 'system',
+                '维护通知': 'maintenance',
+                '功能更新': 'feature'
+            };
+            return typeMap[type] || 'system';
+        }
+
+        // 格式化日期
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            });
+        }
+
+        // 显示创建模态框
+        function showCreateModal() {
+            editingId = null;
+            document.getElementById('modalTitle').textContent = '发布公告';
+            document.getElementById('announcementForm').reset();
+            document.getElementById('announcementModal').style.display = 'flex';
+        }
+
+        // 编辑公告
+        async function editAnnouncement(id) {
+            try {
+                const res = await fetch(`${API_BASE}/announcements/${id}`);
+                const announcement = await res.json();
+
+                editingId = id;
+                document.getElementById('modalTitle').textContent = '编辑公告';
+                document.getElementById('title').value = announcement.title;
+                document.getElementById('type').value = announcement.type;
+                document.getElementById('content').value = announcement.content;
+                document.getElementById('priority').value = announcement.priority;
+                document.getElementById('announcementModal').style.display = 'flex';
+            } catch (err) {
+                console.error('获取公告详情失败:', err);
+                alert('获取公告详情失败');
+            }
+        }
+
+        // 删除动态
+        async function deleteAnnouncement(id) {
+            if (!confirm('确定要删除这条动态吗？')) {
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/announcements/${id}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-user-role': 'teacher'
+                    }
+                });
+
+                if (res.ok) {
+                    alert('删除成功');
+                    loadAnnouncements();
+                } else {
+                    alert('删除失败');
+                }
+            } catch (err) {
+                console.error('删除动态失败:', err);
+                alert('删除失败，请重试');
+            }
+        }
+
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('announcementModal').style.display = 'none';
+        }
+
+        // 表单提交
+        document.getElementById('announcementForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const data = {
+                title: document.getElementById('title').value,
+                type: document.getElementById('type').value,
+                content: document.getElementById('content').value,
+                priority: parseInt(document.getElementById('priority').value),
+                imageUrl: currentImageUrl,
+                createdBy: 'admin'
+            };
+
+            // 添加教师身份标识
+            const headers = {
+                'Content-Type': 'application/json',
+                'X-User-Role': 'teacher'
+            };
+
+            try {
+                let url = `${API_BASE}/announcements`;
+                let method = 'POST';
+
+                if (editingId) {
+                    url = `${API_BASE}/announcements/${editingId}`;
+                    method = 'PUT';
+                }
+
+                const res = await fetch(url, {
+                    method: method,
+                    headers: headers,
+                    body: JSON.stringify(data)
+                });
+
+                if (res.ok) {
+                    alert(editingId ? '更新成功' : '发布成功');
+                    closeModal();
+                    loadAnnouncements();
+                } else {
+                    const result = await res.json();
+                    alert(result.message || '操作失败');
+                }
+            } catch (err) {
+                console.error('提交公告失败:', err);
+                alert('提交失败，请重试');
+            }
+        });
+
+        // 点击模态框外部关闭
+        window.onclick = (e) => {
+            if (e.target === document.getElementById('announcementModal')) {
+                closeModal();
+            }
+        };
+
+        // 显示公告列表
+        function displayAnnouncements(announcements) {
+            const container = document.getElementById('announcementList');
+
+            if (announcements.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: #ccaa8f;">
+                        <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <p>暂无动态</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = announcements.map(announcement => `
+                <div class="announcement-item">
+                    <div class="announcement-header">
+                        <h3 class="announcement-title">${announcement.title}</h3>
+                        <div class="announcement-meta">
+                            <span class="announcement-type type-${getTypeClass(announcement.type)}">
+                                ${announcement.type}
+                            </span>
+                            <span class="announcement-date">
+                                <i class="fas fa-clock"></i>
+                                ${formatDate(announcement.created_at)}
+                            </span>
+                        </div>
+                    </div>
+                    <p class="announcement-content">${announcement.content}</p>
+                    <div class="announcement-actions">
+                        <button class="btn" style="background: rgba(249, 199, 110, 0.2); color: #e08e5a;" 
+                                onclick="editAnnouncement(${announcement.id})">
+                            <i class="fas fa-edit"></i>
+                            编辑
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteAnnouncement(${announcement.id})">
+                            <i class="fas fa-trash"></i>
+                            删除
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 显示创建模态框
+        function showCreateModal() {
+            editingId = null;
+            currentImageUrl = null;
+            document.getElementById('modalTitle').textContent = '发布公告';
+            document.getElementById('announcementForm').reset();
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('announcementModal').style.display = 'flex';
+        }
+
+        // 编辑公告
+        async function editAnnouncement(id) {
+            try {
+                const response = await fetch(`${API_BASE}/announcements/${id}`);
+                const announcement = await response.json();
+
+                editingId = id;
+                currentImageUrl = announcement.image_url;
+                document.getElementById('modalTitle').textContent = '编辑公告';
+                document.getElementById('title').value = announcement.title;
+                document.getElementById('type').value = announcement.type;
+                document.getElementById('content').value = announcement.content;
+
+                // 显示图片预览
+                if (announcement.image_url) {
+                    document.getElementById('previewImg').src = announcement.image_url;
+                    document.getElementById('imagePreview').style.display = 'block';
+                } else {
+                    document.getElementById('imagePreview').style.display = 'none';
+                }
+
+                document.getElementById('announcementModal').style.display = 'flex';
+            } catch (error) {
+                console.error('获取公告详情失败:', error);
+                alert('获取公告详情失败');
+            }
+        }
+
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('announcementModal').style.display = 'none';
+        }
+
+        // 表单提交
+        document.getElementById('announcementForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const data = {
+                title: document.getElementById('title').value,
+                type: document.getElementById('type').value,
+                content: document.getElementById('content').value,
+                imageUrl: currentImageUrl,
+                createdBy: '管理员'
+            };
+
+            try {
+                const url = editingId 
+                    ? `${API_BASE}/announcements/${editingId}`
+                    : `${API_BASE}/announcements`;
+
+                const method = editingId ? 'PUT' : 'POST';
+
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    alert(editingId ? '更新成功' : '发布成功');
+                    closeModal();
+                    loadAnnouncements();
+                } else {
+                    alert('操作失败，请稍后重试');
+                }
+            } catch (error) {
+                console.error('提交公告失败:', error);
+                alert('操作失败，请稍后重试');
+            }
+        });
+
+        // 点击模态框外部关闭
+        window.onclick = (e) => {
+            const modal = document.getElementById('announcementModal');
+            if (e.target === modal) {
+                closeModal();
+            }
+        };
+
+        // 处理图片上传
+        async function handleImageUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            // 检查文件大小（5MB）
+            if (file.size > 5 * 1024 * 1024) {
+                alert('图片大小不能超过5MB');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('image', file);
+
+            try {
+                const res = await fetch(`${API_BASE}/announcements/upload-image`, {
+                    method: 'POST',
+                    headers: {
+                        'X-User-Role': 'teacher'
+                    },
+                    body: formData
+                });
+
+                const result = await res.json();
+                if (result.success) {
+                    currentImageUrl = result.imageUrl;
+                    document.getElementById('previewImg').src = result.imageUrl;
+                    document.getElementById('imagePreview').style.display = 'block';
+                } else {
+                    alert('图片上传失败');
+                }
+            } catch (err) {
+                console.error('图片上传失败:', err);
+                alert('图片上传失败，请重试');
+            }
+        }
+
+        // 删除图片
+        function removeImage() {
+            currentImageUrl = null;
+            document.getElementById('imageInput').value = '';
+            document.getElementById('imagePreview').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

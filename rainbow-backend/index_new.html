@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>彩虹心屿 - 学生心理健康管理系统</title>
+    <!-- 引入CSS -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/ui-components.css">
+    <link rel="stylesheet" href="/css/enhancements_new.css">
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- 应用内容将由JavaScript动态生成 -->
+    </div>
+
+    <!-- 聊天模态框 -->
+    <div id="chatModal" class="modal">
+        <div class="modal-content">
+            <div class="chat-header">
+                <div class="chat-title">🌈 心语 - AI心理陪伴</div>
+                <div class="close-chat" onclick="closeChatModal()">&times;</div>
+            </div>
+            <div id="chatMessages">
+                <!-- 聊天消息将在这里显示 -->
+            </div>
+            <div id="chatInputArea">
+                <input type="text" id="chat-input" placeholder="说点什么吧...">
+                <button id="sendChatBtn" onclick="sendChatMessage()">
+                    <i class="fas fa-paper-plane"></i> 发送
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入JavaScript -->
+    <script src="/js/config.js"></script>
+    <script src="/js/utils.js"></script>
+    <script src="/js/services/api.js"></script>
+    <script src="/js/components/main.js"></script>
+    <script src="/js/enhancements.js"></script>
+
+    <!-- 初始化应用 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            RainbowApp.init();
+        });
+    </script>
+</body>
+</html>

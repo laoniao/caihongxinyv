@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>彩虹心屿 - 学生问卷</title>
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(145deg, #fff7e8 0%, #ffe6f0 100%);
+            min-height: 100vh;
+            color: #4a3b2c;
+            line-height: 1.6;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(74, 59, 44, 0.1);
+        }
+        .header h1 {
+            color: #4a3b2c;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.9);
+            color: #4a3b2c;
+            border: 1px solid rgba(74, 59, 44, 0.2);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+        .questionnaire-list {
+            display: grid;
+            gap: 20px;
+        }
+        .questionnaire-card {
+            border: 1px solid rgba(74, 59, 44, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
+        }
+        .questionnaire-card:hover {
+            box-shadow: 0 8px 25px rgba(74, 59, 44, 0.15);
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .questionnaire-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #4a3b2c;
+            margin-bottom: 12px;
+        }
+        .questionnaire-info {
+            color: #4a3b2c;
+            font-size: 14px;
+            margin-bottom: 16px;
+            opacity: 0.8;
+        }
+        .questionnaire-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(102, 126, 234, 0.15);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #4a3b2c;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .close-modal:hover {
+            color: white;
+            background: rgba(74, 59, 44, 0.1);
+            transform: rotate(90deg);
+        }
+        .question-item {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(74, 59, 44, 0.1);
+        }
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #4a3b2c;
+            margin-bottom: 18px;
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 14px 16px;
+            border: 2px solid rgba(74, 59, 44, 0.1);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.6);
+        }
+        .option-item:hover {
+            background: rgba(74, 59, 44, 0.05);
+            border-color: rgba(74, 59, 44, 0.2);
+            transform: translateX(5px);
+        }
+        .option-item.selected {
+            background: linear-gradient(135deg, rgba(74, 59, 44, 0.05) 0%, rgba(74, 59, 44, 0.08) 100%);
+            border-color: #4a3b2c;
+            box-shadow: 0 4px 15px rgba(74, 59, 44, 0.15);
+        }
+        .option-item input[type="radio"] {
+            margin-right: 12px;
+            accent-color: #4a3b2c;
+            width: 18px;
+            height: 18px;
+        }
+        .result-box {
+            background: linear-gradient(135deg, rgba(74, 59, 44, 0.05) 0%, rgba(74, 59, 44, 0.08) 100%);
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 25px;
+            text-align: center;
+            border: 1px solid rgba(74, 59, 44, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        .result-score {
+            font-size: 42px;
+            font-weight: 700;
+            color: #4a3b2c;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 10px rgba(74, 59, 44, 0.2);
+        }
+        .result-text {
+            font-size: 20px;
+            color: #4a3b2c;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-clipboard-list"></i> 问卷中心</h1>
+            <button class="btn btn-secondary" onclick="window.location.href='index.html'">
+                <i class="fas fa-arrow-left"></i> 返回
+            </button>
+        </div>
+
+        <div id="questionnaireList" class="questionnaire-list">
+            <!-- 问卷列表将在这里动态生成 -->
+        </div>
+    </div>
+
+    <!-- 填写问卷模态框 -->
+    <div id="fillModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeFillModal()">&times;</span>
+            <h2 id="fillModalTitle" style="margin-bottom: 20px; color: #667eea;"></h2>
+            <div id="questionsContainer">
+                <!-- 题目将在这里动态生成 -->
+            </div>
+            <div style="text-align: right; margin-top: 20px;">
+                <button class="btn btn-secondary" onclick="closeFillModal()">取消</button>
+                <button class="btn btn-primary" onclick="submitQuestionnaire()">提交</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结果模态框 -->
+    <div id="resultModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeResultModal()">&times;</span>
+            <h2 style="margin-bottom: 20px; color: #667eea;">问卷结果</h2>
+            <div class="result-box">
+                <div class="result-score" id="resultScore"></div>
+                <div class="result-text" id="resultText"></div>
+            </div>
+            <div style="text-align: right; margin-top: 20px;">
+                <button class="btn btn-primary" onclick="closeResultModal()">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        // 从localStorage获取用户信息，支持两种登录方式
+        let currentUser = JSON.parse(localStorage.getItem('user')) || {};
+
+        // 如果user对象为空，尝试从单独的字段获取
+        if (!currentUser || Object.keys(currentUser).length === 0) {
+            currentUser = {
+                role: localStorage.getItem('userRole'),
+                name: localStorage.getItem('userName'),
+                id: localStorage.getItem('userId'),
+                relatedId: parseInt(localStorage.getItem('relatedId'))
+            };
+        } else {
+            // 确保relatedId是数字类型
+            currentUser.relatedId = parseInt(currentUser.relatedId);
+        }
+
+        console.log('当前用户信息:', currentUser);
+        console.log('用户ID:', currentUser.relatedId);
+
+
+        if (!currentUser || !currentUser.role || currentUser.role !== 'student') {
+            console.error('用户未登录或不是学生身份');
+            alert('请先登录学生账号');
+            window.location.href = '/student.html';
+
+            throw new Error('未登录');
+        }
+
+        let currentQuestionnaireId = null;
+        let currentQuestions = [];
+
+        async function loadQuestionnaires() {
+            try {
+                const studentId = currentUser.relatedId;
+                const response = await fetch(`/api/questionnaires/available/${studentId}`);
+                const questionnaires = await response.json();
+
+                const listContainer = document.getElementById('questionnaireList');
+
+                if (questionnaires.length === 0) {
+                    listContainer.innerHTML = `
+                        <div style="text-align: center; padding: 40px; color: #666;">
+                            <i class="fas fa-check-circle" style="font-size: 48px; color: #4caf50; margin-bottom: 20px;"></i>
+                            <p style="font-size: 18px;">您已完成所有问卷</p>
+                        </div>
+                    `;
+                } else {
+                    listContainer.innerHTML = questionnaires.map(q => `
+                    <div class="questionnaire-card">
+                        <div class="questionnaire-title">${q.title}</div>
+                        <div class="questionnaire-info">
+                            <i class="fas fa-question-circle"></i> ${q.questions.length} 道题目 | 
+                            <i class="fas fa-calendar"></i> ${new Date(q.created_at).toLocaleDateString()}
+                        </div>
+                        <div class="questionnaire-actions">
+                            <button class="btn btn-primary" onclick="openFillModal(${q.id}, '${q.title}')">
+                                <i class="fas fa-edit"></i> 填写问卷
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+                }
+            } catch (error) {
+                console.error('加载问卷列表失败:', error);
+                alert('加载问卷列表失败');
+            }
+        }
+
+        async function openFillModal(questionnaireId, title) {
+            currentQuestionnaireId = questionnaireId;
+            document.getElementById('fillModalTitle').textContent = title;
+
+            try {
+                const response = await fetch(`/api/questionnaires/${questionnaireId}`);
+                const questionnaire = await response.json();
+
+                currentQuestions = questionnaire.questions;
+
+                const questionsContainer = document.getElementById('questionsContainer');
+                questionsContainer.innerHTML = questionnaire.questions.map((q, index) => {
+                    // 判断题目类型，默认为选择题
+                    const questionType = q.type || 'choice';
+                    
+                    if (questionType === 'fill') {
+                        // 填空题
+                        return `
+                            <div class="question-item">
+                                <div class="question-text">${index + 1}. ${q.text}</div>
+                                <div class="fill-answer">
+                                    <input type="text" class="form-input" id="fill-answer-${index}" placeholder="请输入您的答案" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        // 选择题
+                        return `
+                            <div class="question-item">
+                                <div class="question-text">${index + 1}. ${q.text}</div>
+                                <div class="options">
+                                    ${q.options.map(opt => `
+                                        <div class="option-item" onclick="selectOption(this, ${index}, '${opt.id}')">
+                                            <input type="radio" name="question-${index}" value="${opt.id}" data-id="${opt.id}">
+                                            <span>${opt.text}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `;
+                    }
+                }).join('');
+
+                document.getElementById('fillModal').style.display = 'flex';
+            } catch (error) {
+                console.error('加载问卷详情失败:', error);
+                alert('加载问卷详情失败');
+            }
+        }
+
+        function selectOption(element, questionIndex, optionId) {
+
+            const siblings = element.parentElement.querySelectorAll('.option-item');
+            siblings.forEach(sib => sib.classList.remove('selected'));
+
+
+            element.classList.add('selected');
+            element.querySelector('input[type="radio"]').checked = true;
+        }
+
+        function closeFillModal() {
+            document.getElementById('fillModal').style.display = 'none';
+            currentQuestionnaireId = null;
+            currentQuestions = [];
+        }
+
+        async function submitQuestionnaire() {
+            const answers = [];
+            let allAnswered = true;
+
+            currentQuestions.forEach((q, index) => {
+                // 判断题目类型，默认为选择题
+                const questionType = q.type || 'choice';
+                
+                if (questionType === 'fill') {
+                    // 处理填空题
+                    const fillAnswer = document.getElementById(`fill-answer-${index}`);
+                    if (!fillAnswer || !fillAnswer.value.trim()) {
+                        allAnswered = false;
+                        return;
+                    }
+                    answers.push(fillAnswer.value.trim());
+                } else {
+                    // 处理选择题
+                    const selectedOption = document.querySelector(`input[name="question-${index}"]:checked`);
+                    if (!selectedOption) {
+                        allAnswered = false;
+                        return;
+                    }
+
+                    const optionId = selectedOption.getAttribute('data-id');
+                    answers.push(optionId);
+                }
+            });
+
+            if (!allAnswered) {
+                alert('请回答所有题目');
+                return;
+            }
+
+            // 验证currentUser和relatedId
+            console.log('当前用户信息:', currentUser);
+            console.log('用户relatedId:', currentUser.relatedId);
+
+            if (!currentUser || !currentUser.relatedId) {
+                alert('用户信息不完整，请重新登录');
+                window.location.href = '/student.html';
+                return;
+            }
+
+            try {
+                console.log('提交问卷数据:', {
+                    questionnaireId: currentQuestionnaireId,
+                    studentId: currentUser.relatedId,
+                    answers: answers
+                });
+
+                const response = await fetch(`/api/questionnaires/${currentQuestionnaireId}/submit`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        studentId: currentUser.relatedId,
+                        answers: answers
+                    })
+                });
+
+                console.log('响应状态:', response.status);
+                const data = await response.json();
+                console.log('响应数据:', data);
+
+                if (data.success) {
+
+                    document.getElementById('resultScore').textContent = data.score.toFixed(2);
+                    document.getElementById('resultText').textContent = data.result;
+                    document.getElementById('resultModal').style.display = 'flex';
+                    closeFillModal();
+                    // 重新加载问卷列表，移除已填写的问卷
+                    loadQuestionnaires();
+                } else {
+                    alert('提交失败：' + (data.message || '未知错误'));
+                }
+            } catch (error) {
+                console.error('提交问卷失败:', error);
+                alert('提交问卷失败');
+            }
+        }
+
+        function closeResultModal() {
+            document.getElementById('resultModal').style.display = 'none';
+        }
+
+
+        loadQuestionnaires();
+    </script>
+</body>
+</html>

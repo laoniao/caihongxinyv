@@ -1,0 +1,38 @@
+/* Font Awesome Fallback - 使用备用CDN */
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+/* 如果Font Awesome加载失败，使用Material Icons作为备用 */
+.fas, .far, .fab {
+    font-family: 'Material Icons' !important;
+    font-weight: normal !important;
+    font-style: normal !important;
+    font-size: inherit;
+    display: inline-block;
+    line-height: 1;
+    text-transform: none;
+    letter-spacing: normal;
+    word-wrap: normal;
+    white-space: nowrap;
+    direction: ltr;
+}
+
+/* 常用图标映射 */
+.fa-heart::before { content: "favorite"; }
+.fa-user::before { content: "person"; }
+.fa-chart-line::before { content: "show_chart"; }
+.fa-upload::before { content: "cloud_upload"; }
+.fa-download::before { content: "cloud_download"; }
+.fa-star::before { content: "star"; }
+.fa-file-pdf::before { content: "picture_as_pdf"; }
+.fa-sign-in-alt::before { content: "login"; }
+.fa-sign-out-alt::before { content: "logout"; }
+.fa-chart-pie::before { content: "pie_chart"; }
+.fa-bullseye::before { content: "track_changes"; }
+.fa-users::before { content: "groups"; }
+.fa-feather-alt::before { content: "spa"; }
+.fa-home::before { content: "home"; }
+.fa-rainbow::before { content: "wb_sunny"; }
+.fa-robot::before { content: "smart_toy"; }
+.fa-comments::before { content: "chat"; }
+.fa-paper-plane::before { content: "send"; }
+.fa-trash-alt::before { content: "delete"; }

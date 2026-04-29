@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>彩虹心屿 - 教师登录/注册</title>
+    <link rel="stylesheet" href="./css/main.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 450px;
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .login-header h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .login-header h2 {
+            color: #764ba2;
+            font-size: 20px;
+            font-weight: 500;
+        }
+        .tab-buttons {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: #666;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .tab-btn.active {
+            color: #667eea;
+            font-weight: 600;
+        }
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+            box-sizing: border-box;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .error-message {
+            color: #e74c3c;
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            background: #fee;
+            border-radius: 6px;
+            display: none;
+            font-size: 14px;
+        }
+        .success-message {
+            color: #27ae60;
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            background: #efe;
+            border-radius: 6px;
+            display: none;
+            font-size: 14px;
+        }
+        .form-container {
+            display: none;
+        }
+        .form-container.active {
+            display: block;
+        }
+        .input-hint {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 8px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>🌈 彩虹心屿</h1>
+            <h2>教师工作台</h2>
+        </div>
+
+        <div class="tab-buttons">
+            <button class="tab-btn active" data-tab="login">登录</button>
+            <button class="tab-btn" data-tab="register">注册</button>
+        </div>
+
+        <!-- 登录表单 -->
+        <div id="login-form-container" class="form-container active">
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">工号</label>
+                    <input type="text" id="login-username" name="username" required placeholder="请输入您的工号">
+                    <div class="input-hint">例如：T001</div>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">密码</label>
+                    <input type="password" id="login-password" name="password" required placeholder="请输入密码">
+                </div>
+                <button type="submit" class="btn" id="login-btn">登录</button>
+            </form>
+            <div class="error-message" id="login-error"></div>
+        </div>
+
+        <!-- 注册表单 -->
+        <div id="register-form-container" class="form-container">
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-id">工号</label>
+                    <input type="text" id="register-id" name="id" required placeholder="请输入您的工号">
+                    <div class="input-hint">例如：T001，工号将作为您的登录账号</div>
+                </div>
+                <div class="form-group">
+                    <label for="register-name">姓名</label>
+                    <input type="text" id="register-name" name="name" required placeholder="请输入您的姓名">
+                </div>
+                <div class="form-group">
+                    <label for="register-password">密码</label>
+                    <input type="password" id="register-password" name="password" required placeholder="请设置密码（至少6位）" minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm-password">确认密码</label>
+                    <input type="password" id="register-confirm-password" name="confirmPassword" required placeholder="请再次输入密码">
+                </div>
+                <button type="submit" class="btn" id="register-btn">注册</button>
+            </form>
+            <div class="error-message" id="register-error"></div>
+            <div class="success-message" id="register-success"></div>
+        </div>
+    </div>
+
+    <script>
+        // 标签页切换
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // 移除所有active类
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.form-container').forEach(f => f.classList.remove('active'));
+
+                // 添加active类到当前选中的标签和表单
+                btn.classList.add('active');
+                const tabName = btn.getAttribute('data-tab');
+                document.getElementById(`${tabName}-form-container`).classList.add('active');
+
+                // 清除所有消息
+                document.querySelectorAll('.error-message, .success-message').forEach(m => m.style.display = 'none');
+            });
+        });
+
+        // 登录处理
+        document.getElementById('login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+            const errorMessage = document.getElementById('login-error');
+            const loginBtn = document.getElementById('login-btn');
+
+            if (!username || !password) {
+                errorMessage.textContent = '请填写所有必填字段';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            try {
+                // 显示加载状态
+                loginBtn.disabled = true;
+                loginBtn.innerHTML = '<span class="loading"></span>登录中...';
+
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        role: 'teacher',
+                        userId: username,
+                        password: password
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // 登录成功，保存用户信息
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    // 跳转到教师主页
+                    window.location.href = '/index.html';
+                } else {
+                    errorMessage.textContent = data.message || '登录失败，请检查工号和密码';
+                    errorMessage.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('登录错误:', error);
+                if (error.message.includes('Failed to fetch')) {
+                    errorMessage.textContent = '无法连接到服务器，请确保后端服务已启动（端口3006）';
+                } else {
+                    errorMessage.textContent = '登录失败：' + error.message;
+                }
+                errorMessage.style.display = 'block';
+            } finally {
+                // 恢复按钮状态
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '登录';
+            }
+        });
+
+        // 注册处理
+        document.getElementById('register-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const id = document.getElementById('register-id').value.trim();
+            const name = document.getElementById('register-name').value.trim();
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            const errorMessage = document.getElementById('register-error');
+            const successMessage = document.getElementById('register-success');
+            const registerBtn = document.getElementById('register-btn');
+
+            // 清除之前的消息
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+
+            // 验证输入
+            if (!id || !name || !password || !confirmPassword) {
+                errorMessage.textContent = '请填写所有必填字段';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            // 验证工号格式
+            const idPattern = /^T\d{3,}$/;
+            if (!idPattern.test(id)) {
+                errorMessage.textContent = '工号格式不正确，应以T开头后跟至少3位数字，例如：T001';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            // 验证姓名
+            if (name.length < 2) {
+                errorMessage.textContent = '姓名至少需要2个字符';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            if (password.length < 6) {
+                errorMessage.textContent = '密码长度不能少于6位';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                errorMessage.textContent = '两次输入的密码不一致';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            try {
+                // 先检查工号是否已存在
+                const checkResponse = await fetch(`/api/teachers/check/${id}`);
+
+                if (!checkResponse.ok) {
+                    throw new Error(`HTTP error! status: ${checkResponse.status}`);
+                }
+
+                const checkData = await checkResponse.json();
+
+                if (checkData.exists) {
+                    errorMessage.textContent = '该工号已被注册，请使用其他工号';
+                    errorMessage.style.display = 'block';
+                    return;
+                }
+
+                // 显示加载状态
+                registerBtn.disabled = true;
+                registerBtn.innerHTML = '<span class="loading"></span>注册中...';
+
+                const response = await fetch('/api/teachers/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        id: id,
+                        name: name,
+                        password: password
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                if (data.success) {
+                    successMessage.textContent = '注册成功！正在为您自动登录...';
+                    successMessage.style.display = 'block';
+
+                    // 自动登录
+                    setTimeout(async () => {
+                        try {
+                            const loginResponse = await fetch('/api/auth/login', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json'
+                                },
+                                body: JSON.stringify({
+                                    role: 'teacher',
+                                    userId: id,
+                                    password: password
+                                })
+                            });
+
+                            if (!loginResponse.ok) {
+                                throw new Error(`HTTP error! status: ${loginResponse.status}`);
+                            }
+
+                            const loginData = await loginResponse.json();
+                            if (loginData.success) {
+                                localStorage.setItem('user', JSON.stringify(loginData.user));
+                                window.location.href = '/index.html';
+                            } else {
+                                // 自动登录失败，切换到登录页并填充工号
+                                errorMessage.textContent = '注册成功，请手动登录';
+                                errorMessage.style.display = 'block';
+                                document.querySelector('[data-tab="login"]').click();
+                                document.getElementById('login-username').value = id;
+                            }
+                        } catch (error) {
+                            console.error('自动登录错误:', error);
+                            // 切换到登录页并填充工号
+                            document.querySelector('[data-tab="login"]').click();
+                            document.getElementById('login-username').value = id;
+                        }
+                    }, 1000);
+                } else {
+                    errorMessage.textContent = data.message || '注册失败，请稍后重试';
+                    errorMessage.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('注册错误:', error);
+                if (error.message.includes('Failed to fetch')) {
+                    errorMessage.textContent = '无法连接到服务器，请确保后端服务已启动（端口3006）';
+                } else {
+                    errorMessage.textContent = '注册失败：' + error.message;
+                }
+                errorMessage.style.display = 'block';
+            } finally {
+                // 恢复按钮状态
+                registerBtn.disabled = false;
+                registerBtn.innerHTML = '注册';
+            }
+        });
+
+        // 输入框获得焦点时隐藏错误消息
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                document.querySelectorAll('.error-message').forEach(m => m.style.display = 'none');
+            });
+        });
+
+        // 实时验证工号格式
+        const registerIdInput = document.getElementById('register-id');
+        registerIdInput.addEventListener('input', function() {
+            const id = this.value.trim();
+            const errorMessage = document.getElementById('register-error');
+
+            if (id && !/^T\d{0,}$/.test(id)) {
+                errorMessage.textContent = '工号应以T开头后跟数字';
+                errorMessage.style.display = 'block';
+            } else {
+                errorMessage.style.display = 'none';
+            }
+        });
+
+        // 实时验证密码一致性
+        const confirmPasswordInput = document.getElementById('register-confirm-password');
+        confirmPasswordInput.addEventListener('input', function() {
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = this.value;
+            const errorMessage = document.getElementById('register-error');
+
+            if (confirmPassword && password !== confirmPassword) {
+                errorMessage.textContent = '两次输入的密码不一致';
+                errorMessage.style.display = 'block';
+            } else {
+                errorMessage.style.display = 'none';
+            }
+        });
+
+        // 添加密码强度提示
+        const passwordInput = document.getElementById('register-password');
+        const passwordHint = document.createElement('div');
+        passwordHint.className = 'input-hint';
+        passwordHint.style.marginTop = '5px';
+        passwordHint.style.display = 'none';
+        passwordInput.parentNode.appendChild(passwordHint);
+
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            const strength = calculatePasswordStrength(password);
+
+            if (password.length > 0) {
+                passwordHint.style.display = 'block';
+                passwordHint.textContent = `密码强度: ${strength.text}`;
+                passwordHint.style.color = strength.color;
+            } else {
+                passwordHint.style.display = 'none';
+            }
+        });
+
+        // 密码强度计算函数
+        function calculatePasswordStrength(password) {
+            let strength = 0;
+
+            // 长度检查
+            if (password.length >= 6) strength++;
+            if (password.length >= 10) strength++;
+
+            // 包含数字
+            if (/\d/.test(password)) strength++;
+
+            // 包含小写字母
+            if (/[a-z]/.test(password)) strength++;
+
+            // 包含大写字母
+            if (/[A-Z]/.test(password)) strength++;
+
+            // 包含特殊字符
+            if (/[^a-zA-Z0-9]/.test(password)) strength++;
+
+            // 根据强度返回提示
+            if (strength <= 2) return { text: '弱', color: '#e74c3c' };
+            if (strength <= 4) return { text: '中等', color: '#f39c12' };
+            return { text: '强', color: '#27ae60' };
+        }
+    </script>
+</body>
+</html>

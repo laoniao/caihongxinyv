@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>彩虹心屿 - 首页</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(145deg, #fff7e8 0%, #ffe6f0 100%);
+            min-height: 100vh;
+            color: #4a3b2c;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 动态背景 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* 浮动装饰元素 */
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: floatShape 20s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            top: 20%;
+            right: 15%;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation-delay: -5s;
+        }
+
+        .shape:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            border-radius: 50%;
+            animation-delay: -10s;
+        }
+
+        .shape:nth-child(4) {
+            bottom: 15%;
+            right: 10%;
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+            border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+            animation-delay: -15s;
+        }
+
+        @keyframes floatShape {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-30px) rotate(90deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+            75% {
+                transform: translateY(-40px) rotate(270deg);
+            }
+        }
+
+        /* 顶部导航栏 */
+        .navbar {
+            background: rgba(255, 250, 240, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f8a35e, #e86f6f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .logo i {
+            font-size: 2rem;
+            animation: spin 10s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-item {
+            color: #b98f72;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(249, 199, 110, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-item:hover::before {
+            left: 100%;
+        }
+
+        .nav-item:hover {
+            background: rgba(249, 199, 110, 0.2);
+            color: #6b3f26;
+            transform: translateY(-2px);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #f9c76e;
+            color: #6b3f26;
+            box-shadow: 0 4px 15px rgba(249, 199, 110, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #f8bc4a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(249, 199, 110, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #f9c76e;
+            color: #e08e5a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-outline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(249, 199, 110, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-outline:hover::before {
+            left: 100%;
+        }
+
+        .btn-outline:hover {
+            background: rgba(249, 199, 110, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* 主内容区域 */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* 横幅区域 */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(248, 163, 94, 0.95) 0%, rgba(232, 111, 111, 0.95) 100%);
+            border-radius: 2rem;
+            padding: 4rem 3rem;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(248, 163, 94, 0.3);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: slideUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            animation: slideUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .hero-btn {
+            padding: 1rem 2.5rem;
+            border-radius: 2.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-btn-primary {
+            background: white;
+            color: #f8a35e;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .hero-btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 公告区域 */
+        .announcement-section {
+            background: rgba(255, 250, 240, 0.95);
+            border-radius: 2rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 200, 150, 0.3);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e08e5a 0%, #e86f6f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid rgba(249, 199, 110, 0.4);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #f9c76e, #e86f6f);
+            border-radius: 2px;
+            animation: expandWidth 0.6s ease-out;
+        }
+
+        @keyframes expandWidth {
+            from { width: 0; }
+            to { width: 60px; }
+        }
+
+        .section-title i {
+            font-size: 1.6rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .announcement-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid transparent;
+            border-image: linear-gradient(180deg, #f9c76e, #e86f6f) 1;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .announcement-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(249, 199, 110, 0.05), rgba(232, 111, 111, 0.05));
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 0;
+        }
+
+        .announcement-card:hover::before {
+            opacity: 1;
+        }
+
+        .announcement-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .announcement-card:hover {
+            transform: translateX(10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(249, 199, 110, 0.2);
+        }
+
+        .announcement-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .announcement-title {
+            font-weight: 700;
+            background: linear-gradient(135deg, #f8a35e 0%, #e86f6f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .announcement-card:hover .announcement-title {
+            transform: translateX(5px);
+        }
+
+        .announcement-date {
+            color: #e08e5a;
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: rgba(249, 199, 110, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 1rem;
+        }
+
+        .announcement-content {
+            color: #4a5568;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        /* 动态区域 */
+        .news-section {
+            background: rgba(255, 250, 240, 0.95);
+            border-radius: 2rem;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 200, 150, 0.3);
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* 动态卡片容器 */
+        .news-card-container {
+            overflow-x: auto;
+            padding-bottom: 1rem;
+        }
+
+        /* 滑动条样式 */
+        .news-card-container::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .news-card-container::-webkit-scrollbar-track {
+            background: #fff0e6;
+            border-radius: 20px;
+        }
+
+        .news-card-container::-webkit-scrollbar-thumb {
+            background: #f9c76e;
+            border-radius: 20px;
+        }
+
+        .news-card-container::-webkit-scrollbar-thumb:hover {
+            background: #f8bc4a;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .news-card:nth-child(1) { animation-delay: 0.3s; }
+        .news-card:nth-child(2) { animation-delay: 0.4s; }
+
+        .news-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(249, 199, 110, 0.1), rgba(232, 111, 111, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 1;
+        }
+
+        .news-card:hover::before {
+            opacity: 1;
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(249, 199, 110, 0.25);
+        }
+
+        .news-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .news-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #f9c76e 0%, #f8a35e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+            transition: opacity 0.4s;
+        }
+
+        .news-card:hover .news-image::after {
+            opacity: 0.8;
+        }
+
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .news-card:hover .news-image img {
+            transform: scale(1.1);
+        }
+
+        .news-content {
+            padding: 1.8rem;
+        }
+
+        /* 没有图片的动态卡片样式 */
+        .news-card.no-image .news-content {
+            padding: 2rem;
+        }
+
+        .news-card.no-image .news-excerpt {
+            max-height: none;
+            line-height: 1.9;
+        }
+
+        .news-title {
+            font-weight: 700;
+            background: linear-gradient(135deg, #f8a35e 0%, #e86f6f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .news-card:hover .news-title {
+            transform: translateX(5px);
+        }
+
+        .news-excerpt {
+            color: #8b7355;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.2rem;
+            font-weight: 500;
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #ccaa8f;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .news-meta span {
+            background: rgba(249, 199, 110, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 1rem;
+            transition: all 0.3s;
+        }
+
+        .news-card:hover .news-meta span {
+            background: rgba(249, 199, 110, 0.2);
+        }
+
+        .read-more-btn {
+            align-self: flex-start;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, #f9c76e 0%, #e86f6f 100%);
+            color: white;
+            border: none;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .read-more-btn:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(249, 199, 110, 0.3);
+        }
+
+        /* 动态内容区域滑动条 */
+        .modal-content {
+            overflow-y: auto;
+            max-height: 80vh;
+        }
+
+        .modal-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .modal-content::-webkit-scrollbar-track {
+            background: #fff0e6;
+            border-radius: 20px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb {
+            background: #f9c76e;
+            border-radius: 20px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb:hover {
+            background: #f8bc4a;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #ccaa8f;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 200, 150, 0.3);
+            background: linear-gradient(135deg, rgba(249, 199, 110, 0.1) 0%, rgba(232, 111, 111, 0.1) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .footer p {
+            position: relative;
+            z-index: 1;
+            font-weight: 500;
+        }
+
+        .read-more-btn {
+            align-self: flex-start;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, #f9c76e 0%, #e86f6f 100%);
+            color: white;
+            border: none;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .read-more-btn:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(249, 199, 110, 0.3);
+        }
+
+        /* 新闻详情弹窗 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 2rem;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s ease-out;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            position: relative;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 2rem 2rem 0 0;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #6b3f26;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: white;
+            transform: rotate(90deg);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-body {
+            padding: 2.5rem;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f8a35e 0%, #e86f6f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-date {
+            color: #e08e5a;
+            font-size: 0.95rem;
+            font-weight: 600;
+            background: rgba(249, 199, 110, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 1rem;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-text {
+            color: #4a5568;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        .modal-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* 点击提示 */
+        .click-hint {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .news-card:hover .click-hint {
+            opacity: 1;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.8rem;
+            }
+
+            .nav-item {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .hero-section {
+                padding: 3rem 1.5rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .announcement-card {
+                padding: 1.5rem;
+            }
+
+            .news-card {
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 浮动装饰元素 -->
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-rainbow"></i>
+            彩虹心屿
+        </div>
+
+        <div class="nav-links">
+            <a href="home.html" class="nav-item">首页</a>
+            <a href="#" onclick="checkAndNavigate('teacher')" class="nav-item">教师端</a>
+            <a href="#" onclick="checkAndNavigate('student')" class="nav-item">学生端</a>
+            <a href="#" onclick="checkAndNavigate('parent')" class="nav-item">家长端</a>
+            <a href="#" onclick="checkAndNavigate('scale')" class="nav-item">心理测评</a>
+            <a href="ai-companion.html" class="nav-item">AI陪伴</a>
+            <a href="#" class="nav-item">关于我们</a>
+        </div>
+
+        <div class="auth-buttons" id="authButtons">
+            <a href="index.html" class="btn btn-outline">登录</a>
+            <a href="index.html" class="btn btn-primary">注册</a>
+        </div>
+        <div class="user-info" id="userInfo" style="display: none;">
+            <span id="welcomeText" style="margin-right: 1rem; color: #e08e5a;"></span>
+            <button onclick="logout()" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                <i class="fas fa-sign-out-alt"></i> 退出
+            </button>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <!-- 横幅区域 -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">🌈 彩虹心屿 - 守护每一颗心灵</h1>
+                <p class="hero-subtitle">专业的心理健康服务平台，为师生家长提供全方位的心理支持与陪伴</p>
+                <div class="hero-buttons">
+                    <a href="index.html" class="hero-btn hero-btn-primary">立即体验</a>
+                    <a href="ai-companion.html" class="hero-btn hero-btn-outline">AI心理陪伴</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 动态区域 -->
+        <section class="news-section">
+            <h2 class="section-title">
+                <i class="fas fa-newspaper"></i>
+                最新动态
+            </h2>
+
+            <div class="news-grid">
+                <article class="news-card" onclick="openModal(0)">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800&h=600&fit=crop" alt="心理健康讲座">
+                        <div class="click-hint">点击查看详情</div>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">心理健康讲座成功举办</h3>
+                        <p class="news-excerpt">本周五下午，学校举办了"阳光心灵"心理健康讲座，邀请知名心理专家为同学们讲解情绪管理技巧...</p>
+                        <button class="read-more-btn" onclick="event.stopPropagation(); openModal(0)">
+                            <i class="fas fa-arrow-right"></i> 查看更多
+                        </button>
+                        <div class="news-meta">
+                            <span><i class="fas fa-calendar"></i> 2026-04-24</span>
+                            <span><i class="fas fa-eye"></i> 328 阅读</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card" onclick="openModal(1)">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?w=800&h=600&fit=crop" alt="春季心理健康月">
+                        <div class="click-hint">点击查看详情</div>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">春季心理健康月活动启动</h3>
+                        <p class="news-excerpt">为关注学生心理健康，学校启动春季心理健康月活动，包括心理测评、团体辅导、主题班会等多项内容...</p>
+                        <button class="read-more-btn" onclick="event.stopPropagation(); openModal(1)">
+                            <i class="fas fa-arrow-right"></i> 查看更多
+                        </button>
+                        <div class="news-meta">
+                            <span><i class="fas fa-calendar"></i> 2026-04-22</span>
+                            <span><i class="fas fa-eye"></i> 256 阅读</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>© 2026 彩虹心屿 · 用科技传递温暖，用代码守护心灵</p>
+    </footer>
+
+    <!-- 新闻详情弹窗 -->
+    <div class="modal" id="newsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <img class="modal-image" id="modalImage" src="" alt="新闻图片">
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <span class="modal-date" id="modalDate"></span>
+                <div class="modal-text" id="modalContent"></div>
+            </div>
+        </div>
+    </div>
+
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API基础URL
+        const API_BASE = '/api';
+
+        // 新闻数据（从后端加载）
+        let newsData = [];
+
+        // 加载新闻数据
+        async function loadNews() {
+            try {
+                const res = await fetch(`${API_BASE}/announcements`);
+                const announcements = await res.json();
+
+                // 只显示类型为"校园动态"的公告
+                newsData = announcements.filter(ann => ann.type === '校园动态');
+
+                // 更新新闻卡片
+                updateNewsCards();
+
+                // 如果没有数据，显示空状态
+                if (newsData.length === 0) {
+                    const newsGrid = document.querySelector('.news-grid');
+                    if (newsGrid) {
+                        newsGrid.innerHTML = `
+                            <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: #ccaa8f;">
+                                <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                                <p>暂无动态</p>
+                            </div>
+                        `;
+                    }
+                }
+            } catch (err) {
+                console.error('加载新闻失败:', err);
+                // 显示错误提示
+                const newsGrid = document.querySelector('.news-grid');
+                if (newsGrid) {
+                    newsGrid.innerHTML = `
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: #ccaa8f;">
+                            <i class="fas fa-exclamation-circle" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <p>加载动态失败，请刷新页面重试</p>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // 更新新闻卡片
+        function updateNewsCards() {
+            const newsGrid = document.querySelector('.news-grid');
+            if (!newsGrid) return;
+
+            if (newsData.length === 0) {
+                newsGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: #ccaa8f;">
+                        <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <p>暂无动态</p>
+                    </div>
+                `;
+                return;
+            }
+
+            newsGrid.innerHTML = newsData.map((news, index) => `
+                <article class="news-card ${news.image_url ? '' : 'no-image'}" onclick="openModal(${index})">
+                    ${news.image_url ? `
+                    <div class="news-image">
+                        <img src="${news.image_url}" alt="${news.title}">
+                        <div class="click-hint">点击查看详情</div>
+                    </div>
+                    ` : ''}
+                    <div class="news-content">
+                        <h3 class="news-title">${news.title}</h3>
+                        <div class="news-excerpt">
+                            ${(news.content || '').trim().length > (news.image_url ? 100 : 300) ? (news.content || '').trim().substring(0, news.image_url ? 100 : 300) + '...' : (news.content || '').trim()}
+                        </div>
+                        <div class="news-meta">
+                            <span><i class="fas fa-calendar"></i> ${formatDate(news.created_at)}</span>
+                            <span><i class="fas fa-eye"></i> ${news.views || 0} 阅读</span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            });
+        }
+
+        async function openModal(index) {
+            const news = newsData[index];
+            if (!news) return;
+
+
+            try {
+                await fetch(`${API_BASE}/announcements/${news.id}/view`, {
+                    method: 'POST'
+                });
+
+                news.views = (news.views || 0) + 1;
+
+                updateNewsCards();
+            } catch (err) {
+                console.error('增加阅读量失败:', err);
+            }
+
+            const modalImage = document.getElementById('modalImage');
+            const modalHeader = document.querySelector('.modal-header');
+
+            if (news.image_url) {
+                modalImage.src = news.image_url;
+                modalImage.style.display = 'block';
+            } else {
+                modalImage.style.display = 'none';
+            }
+
+            document.getElementById('modalTitle').textContent = news.title;
+            document.getElementById('modalDate').textContent = formatDate(news.created_at);
+            document.getElementById('modalContent').innerHTML = `<div style="white-space: pre-wrap; word-wrap: break-word; line-height: 1.8;">${news.content}</div>`;
+
+            document.getElementById('newsModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('newsModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+
+        document.getElementById('newsModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        function checkLoginStatus() {
+            const userRole = localStorage.getItem('userRole');
+            const userName = localStorage.getItem('userName');
+
+            if (!userRole || !userName) {
+
+                window.location.href = 'index.html';
+                return false;
+            }
+            return true;
+        }
+
+        function checkAndNavigate(target) {
+            const userRole = localStorage.getItem('userRole');
+
+
+            if (!userRole) {
+                alert('请先登录');
+                window.location.href = 'index.html';
+                return;
+            }
+
+
+            switch(target) {
+                case 'teacher':
+                    if (userRole !== 'teacher') {
+                        alert('只有教师可以访问教师端');
+                        return;
+                    }
+                    window.location.href = 'index.html';
+                    break;
+
+                case 'student':
+                    if (userRole !== 'student') {
+                        alert('只有学生可以访问学生端');
+                        return;
+                    }
+                    window.location.href = 'index.html';
+                    break;
+
+                case 'parent':
+                    if (userRole !== 'parent') {
+                        alert('只有家长可以访问家长端');
+                        return;
+                    }
+                    window.location.href = 'index.html';
+                    break;
+
+                case 'scale':
+                    if (userRole !== 'student') {
+                        alert('只有学生可以进行心理测评');
+                        return;
+                    }
+                    window.location.href = 'index.html';
+                    break;
+
+                case 'ai':
+                    window.location.href = 'index.html';
+                    break;
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userId');
+            localStorage.removeItem('relatedId');
+            window.location.href = 'index.html';
+        }
+
+        async function updateUserInfo() {
+            const userRole = localStorage.getItem('userRole');
+            const userName = localStorage.getItem('userName');
+
+            if (userRole && userName) {
+                document.getElementById('authButtons').style.display = 'none';
+                document.getElementById('userInfo').style.display = 'flex';
+
+                const roleNames = {
+                    'teacher': '教师',
+                    'student': '学生',
+                    'parent': '家长'
+                };
+
+                if (userRole === 'parent') {
+                    // 对于家长，获取关联学生的姓名
+                    try {
+                        const relatedId = localStorage.getItem('relatedId');
+                        const res = await fetch(`${API_BASE}/students/${relatedId}`);
+                        const student = await res.json();
+                        document.getElementById('welcomeText').textContent = `${student.name}的家长`;
+                    } catch (err) {
+                        console.error('获取学生信息失败:', err);
+                        document.getElementById('welcomeText').textContent = `${roleNames[userRole]}：${userName}`;
+                    }
+                } else {
+                    document.getElementById('welcomeText').textContent = `${roleNames[userRole]}：${userName}`;
+                }
+            }
+        }
+
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!checkLoginStatus()) return;
+            updateUserInfo();
+            await loadAnnouncements();
+            await loadNews();
+        });
+
+        async function loadAnnouncements() {
+            try {
+                const res = await fetch(`${API_BASE}/announcements`);
+                const announcements = await res.json();
+                renderAnnouncements(announcements);
+            } catch (err) {
+                console.error('加载动态失败:', err);
+
+                renderDefaultAnnouncements();
+            }
+        }
+
+        function renderAnnouncements(announcements) {
+            const container = document.querySelector('.announcement-section');
+
+            if (announcements.length === 0) {
+                renderDefaultAnnouncements();
+                return;
+            }
+
+
+            const defaultAnnouncements = container.querySelectorAll('.announcement-card');
+            defaultAnnouncements.forEach(card => card.remove());
+
+
+            announcements.forEach(ann => {
+                const card = document.createElement('div');
+                card.className = 'announcement-card';
+                card.innerHTML = `
+                    <div class="announcement-header">
+                        <h3 class="announcement-title">${ann.title}</h3>
+                        <span class="announcement-date">${formatDate(ann.created_at)}</span>
+                    </div>
+                    <p class="announcement-content">${ann.content}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderDefaultAnnouncements() {}
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            });
+        }
+
+    </script>
+</body>
+</html>

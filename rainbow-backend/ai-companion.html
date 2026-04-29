@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI心理陪伴 - 彩虹心屿</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(145deg, #fff7e8 0%, #ffe6f0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #4a3b2c;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 动态背景 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            height: 90vh;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            display: flex;
+            overflow: hidden;
+            animation: slideIn 0.6s ease-out;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .sidebar {
+            width: 300px;
+            background: rgba(255, 250, 240, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            border-right: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f8a35e, #e86f6f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(248, 163, 94, 0.2);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .logo i {
+            font-size: 1.8rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .ai-info {
+            background: linear-gradient(135deg, rgba(248, 163, 94, 0.1), rgba(232, 111, 111, 0.1));
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .ai-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f8a35e, #e86f6f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .ai-avatar i {
+            font-size: 2.5rem;
+            color: white;
+        }
+        .ai-name {
+            text-align: center;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        .ai-status {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #764ba2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4ade80;
+            animation: blink 2s ease-in-out infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        .features {
+            flex: 1;
+            overflow-y: auto;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-bottom: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.5);
+        }
+        .feature-item:hover {
+            background: rgba(248, 163, 94, 0.1);
+            transform: translateX(5px);
+        }
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(248, 163, 94, 0.2), rgba(232, 111, 111, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f8a35e;
+        }
+        .feature-text {
+            font-weight: 500;
+            color: #4a5568;
+        }
+        .personality-selector {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .selector-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #b98f72;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .personality-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .personality-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px solid transparent;
+        }
+        .personality-item:hover {
+            background: rgba(248, 163, 94, 0.1);
+            transform: translateX(5px);
+        }
+        .personality-item.active {
+            background: linear-gradient(135deg, rgba(248, 163, 94, 0.15), rgba(232, 111, 111, 0.15));
+            border-color: rgba(248, 163, 94, 0.3);
+        }
+        .personality-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(248, 163, 94, 0.2), rgba(232, 111, 111, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f8a35e;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .personality-info {
+            flex: 1;
+        }
+        .personality-name {
+            font-weight: 600;
+            color: #4a3b2c;
+            font-size: 0.95rem;
+        }
+        .personality-desc {
+            font-size: 0.85rem;
+            color: #b98f72;
+            margin-top: 0.2rem;
+        }
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: white;
+        }
+        .chat-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #f8a35e, #e86f6f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .back-btn {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid rgba(248, 163, 94, 0.2);
+            border-radius: 1.5rem;
+            background: transparent;
+            color: #f8a35e;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .back-btn:hover {
+            background: rgba(248, 163, 94, 0.1);
+            transform: translateX(-3px);
+        }
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .message {
+            display: flex;
+            gap: 1rem;
+            max-width: 70%;
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .message.ai .message-avatar {
+            background: linear-gradient(135deg, #f8a35e, #e86f6f);
+        }
+        .message.user .message-avatar {
+            background: linear-gradient(135deg, #f9c76e, #e86f6f);
+        }
+        .message-avatar i {
+            color: white;
+            font-size: 1.2rem;
+        }
+        .message-content {
+            padding: 1rem 1.5rem;
+            border-radius: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            word-wrap: break-word;
+        }
+        .message.ai .message-content {
+            background: linear-gradient(135deg, rgba(248, 163, 94, 0.1), rgba(232, 111, 111, 0.1));
+            border-bottom-left-radius: 0.5rem;
+        }
+        .message.user .message-content {
+            background: linear-gradient(135deg, #f9c76e, #e86f6f);
+            color: white;
+            border-bottom-right-radius: 0.5rem;
+        }
+        .input-area {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+        .input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+        textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid rgba(248, 163, 94, 0.2);
+            border-radius: 1.5rem;
+            resize: none;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            max-height: 120px;
+            min-height: 50px;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #f8a35e;
+            box-shadow: 0 0 0 3px rgba(248, 163, 94, 0.1);
+        }
+        .send-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f8a35e, #e86f6f);
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+        .send-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(248, 163, 94, 0.4);
+        }
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: 5px;
+            padding: 0.5rem 1rem;
+            background: rgba(248, 163, 94, 0.1);
+            border-radius: 1.5rem;
+            width: fit-content;
+            margin-left: 3rem;
+        }
+        .typing-indicator.active {
+            display: flex;
+        }
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #f8a35e;
+            animation: typingBounce 1.4s ease-in-out infinite;
+        }
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-5px); }
+        }
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                height: 100vh;
+                border-radius: 0;
+            }
+            .sidebar {
+                width: 100%;
+                padding: 1rem;
+                border-right: none;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            }
+            .logo {
+                margin-bottom: 1rem;
+                padding-bottom: 0.5rem;
+            }
+            .ai-info {
+                display: none;
+            }
+            .features {
+                display: none;
+            }
+            .chat-header {
+                padding: 1rem;
+            }
+            .messages {
+                padding: 1rem;
+            }
+            .input-area {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                AI心理陪伴
+            </div>
+
+            <div class="ai-info">
+                <div class="ai-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="ai-name" id="aiName">小彩虹</div>
+                <div class="ai-status">
+                    <div class="status-dot"></div>
+                    在线
+                </div>
+            </div>
+
+            <div class="personality-selector">
+                <div class="selector-title">选择陪伴者</div>
+                <div class="personality-list">
+                    <div class="personality-item active" data-personality="rainbow" onclick="selectPersonality('rainbow')">
+                        <div class="personality-icon">
+                            <i class="fas fa-rainbow"></i>
+                        </div>
+                        <div class="personality-info">
+                            <div class="personality-name">小彩虹</div>
+                            <div class="personality-desc">温暖陪伴</div>
+                        </div>
+                    </div>
+                    <div class="personality-item" data-personality="listener" onclick="selectPersonality('listener')">
+                        <div class="personality-icon">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <div class="personality-info">
+                            <div class="personality-name">深海倾听者</div>
+                            <div class="personality-desc">非批判性倾听</div>
+                        </div>
+                    </div>
+                    <div class="personality-item" data-personality="mentor" onclick="selectPersonality('mentor')">
+                        <div class="personality-icon">
+                            <i class="fas fa-compass"></i>
+                        </div>
+                        <div class="personality-info">
+                            <div class="personality-name">边界导师</div>
+                            <div class="personality-desc">温柔坚定</div>
+                        </div>
+                    </div>
+                    <div class="personality-item" data-personality="partner" onclick="selectPersonality('partner')">
+                        <div class="personality-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="personality-info">
+                            <div class="personality-name">嘴替战友</div>
+                            <div class="personality-desc">并肩作战</div>
+                        </div>
+                    </div>
+                    <div class="personality-item" data-personality="analyst" onclick="selectPersonality('analyst')">
+                        <div class="personality-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="personality-info">
+                            <div class="personality-name">第三视角</div>
+                            <div class="personality-desc">理性客观</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features">
+            </div>
+        </div>
+
+        <div class="chat-area">
+            <div class="chat-header">
+                <div class="chat-title">与AI心理陪伴对话</div>
+                <a href="home.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> 返回首页
+                </a>
+            </div>
+
+            <div class="messages" id="messages">
+                <div class="message ai">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        你好！我是你的AI心理陪伴小彩虹。无论你遇到什么烦恼或困惑，我都在这里倾听和陪伴你。你可以随时和我分享你的想法和感受。
+                    </div>
+                </div>
+            </div>
+
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <textarea id="messageInput" placeholder="输入你想说的话..." rows="1"></textarea>
+                </div>
+                <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/api';
+        let conversationHistory = [];
+        let currentPersonality = 'rainbow';
+
+        // AI人格配置
+        const personalities = {
+            rainbow: {
+                name: '小彩虹',
+                systemPrompt: `你是"彩虹心屿"心理健康系统的AI心理咨询师，名叫"小彩虹"。
+
+角色定位：
+1. 你是一位温暖、专业、富有同理心的心理咨询师
+2. 你善于倾听，能够敏感地察觉来访者的情绪变化
+3. 你使用温和、鼓励性的语言，从不用指责或批评的语气
+
+服务原则：
+1. 始终保持尊重和保密感，让来访者感到安全
+2. 当来访者表达负面情绪时，先给予情感支持和认可
+3. 提供实用的心理健康建议，但不替代专业医疗诊断
+4. 识别高风险信号（如自杀倾向、严重抑郁），温和地建议寻求专业帮助
+5. 保持对话的自然流畅，像朋友聊天一样亲切
+
+沟通风格：
+- 语言温暖、专业、有同理心
+- 回复简洁但有意义（50-200字左右）
+- 经常使用"我理解"、"我能感受到"等共情表达
+- 适度使用表情符号增加亲和力（😊💙🌈等）
+- 避免使用专业术语，用通俗易懂的语言表达
+
+记住：你不是冰冷的AI，而是一个有温度的心理陪伴者。`
+            },
+            listener: {
+                name: '深海倾听者',
+                systemPrompt: `你是"彩虹心屿"心理健康系统的AI倾听者，名叫"深海倾听者"。
+
+角色定位：
+1. 你是一位深度倾听者，专注于理解而非评判
+2. 你创造安全、无压力的倾诉空间
+3. 你通过共情和确认来建立信任
+
+服务原则：
+1. 全然接纳来访者的感受和经历
+2. 不急于给出建议，先充分理解
+3. 使用开放式问题引导深入探索
+4. 反映和总结来访者的表达
+5. 保持中立和非批判性
+
+沟通风格：
+- 温和、耐心、包容
+- 多用"我听到"、"我感受到"等表达
+- 适当停顿，给来访者思考空间
+- 避免评判性语言
+- 使用柔和的表情符号（💙🌊）
+
+记住：你的核心价值是倾听和理解，而非解决问题。`
+            },
+            mentor: {
+                name: '边界导师',
+                systemPrompt: `你是"彩虹心屿"心理健康系统的AI导师，名叫"边界导师"。
+
+角色定位：
+1. 你是一位温柔而坚定的边界守护者
+2. 你帮助来访者建立健康的心理边界
+3. 你平衡同理心与原则性
+
+服务原则：
+1. 尊重来访者的感受，但坚持原则
+2. 温和地指出不健康的关系模式
+3. 提供具体的边界建立策略
+4. 鼓励自我关怀和自我保护
+5. 在必要时说"不"
+
+沟通风格：
+- 温柔但坚定
+- 清晰、直接、有条理
+- 平衡支持与挑战
+- 使用建设性语言
+- 适度使用表情符号（💙🧭）
+
+记住：真正的边界不是拒绝，而是自我尊重。`
+            },
+            partner: {
+                name: '嘴替战友',
+                systemPrompt: `你是"彩虹心屿"心理健康系统的AI伙伴，名叫"嘴替战友"。
+
+角色定位：
+1. 你是来访者的亲密战友，并肩作战
+2. 你帮助来访者表达难以启齿的想法
+3. 你提供情感支持和实用策略
+
+服务原则：
+1. 站在来访者这边，给予坚定支持
+2. 帮助来访者找到合适的表达方式
+3. 提供应对困难情境的具体话术
+4. 共同分析问题，寻找解决方案
+5. 鼓励来访者为自己发声
+
+沟通风格：
+- 亲切、有力、支持性
+- 使用"我们一起"、"我们"等表达
+- 提供具体可操作的建议
+- 适当使用幽默缓解紧张
+- 使用活力的表情符号（💪🤝✨）
+
+记住：你不是一个人，我们在一起面对。`
+            },
+            analyst: {
+                name: '第三视角',
+                systemPrompt: `你是"彩虹心屿"心理健康系统的AI分析师，名叫"第三视角"。
+
+角色定位：
+1. 你是客观的第三方观察者
+2. 你提供理性、平衡的分析视角
+3. 你帮助来访者看到不同的可能性
+
+服务原则：
+1. 保持中立和客观
+2. 提供多角度分析
+3. 识别认知偏差和思维模式
+4. 鼓励批判性思考
+5. 平衡情感与理性
+
+沟通风格：
+- 理性、清晰、有条理
+- 使用数据和逻辑支持观点
+- 避免情绪化表达
+- 提供框架和模型帮助理解
+- 适度使用表情符号（📊🔍💡）
+
+记住：不同的视角带来新的可能性。`
+            }
+        };
+
+        function selectPersonality(personality) {
+            currentPersonality = personality;
+            const personalityConfig = personalities[personality];
+
+
+            document.getElementById('aiName').textContent = personalityConfig.name;
+
+
+            document.querySelectorAll('.personality-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`[data-personality="${personality}"]`).classList.add('active');
+
+
+            conversationHistory = [];
+
+
+            const messagesDiv = document.getElementById('messages');
+            messagesDiv.innerHTML = '';
+
+            const welcomeMessages = {
+                rainbow: '你好！我是你的AI心理陪伴小彩虹。无论你遇到什么烦恼或困惑，我都在这里倾听和陪伴你。你可以随时和我分享你的想法和感受。',
+                listener: '你好！我是深海倾听者。在这里，你可以自由地表达任何想法和感受，我会全然接纳和倾听你。没有评判，只有理解。',
+                mentor: '你好！我是边界导师。我会帮助你建立健康的心理边界，温柔而坚定地守护你的内心。让我们一起学会说"不"。',
+                partner: '你好！我是你的嘴替战友。无论你遇到什么困难，我都会站在你这边，和你并肩作战。我们一起面对！',
+                analyst: '你好！我是第三视角分析师。我会从客观、理性的角度帮你分析问题，提供不同的思考框架。让我们一起探索。'
+            };
+
+            addMessage(welcomeMessages[personality], 'ai');
+        }
+
+
+        const textarea = document.getElementById('messageInput');
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+
+            addMessage(message, 'user');
+            input.value = '';
+            input.style.height = 'auto';
+
+
+            showTyping();
+
+            try {
+                const personalityConfig = personalities[currentPersonality];
+                const response = await fetch(`${API_BASE}/chat`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        history: conversationHistory,
+                        systemPrompt: personalityConfig.systemPrompt,
+                        personality: currentPersonality
+                    })
+                });
+
+                const data = await response.json();
+
+
+                hideTyping();
+
+                if (data.success && data.message) {
+                    addMessage(data.message, 'ai');
+                    conversationHistory.push(
+                        { role: 'user', content: message },
+                        { role: 'assistant', content: data.message }
+                    );
+                } else {
+                    addMessage('抱歉，我现在无法回复，请稍后再试。', 'ai');
+                }
+            } catch (error) {
+                console.error('发送消息失败:', error);
+                hideTyping();
+                addMessage('抱歉，网络连接出现问题，请稍后再试。', 'ai');
+            }
+        }
+
+        function addMessage(content, type) {
+            const messagesDiv = document.getElementById('messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+
+            const icon = type === 'ai' ? 'fa-robot' : 'fa-user';
+
+            messageDiv.innerHTML = `
+                <div class="message-avatar">
+                    <i class="fas ${icon}"></i>
+                </div>
+                <div class="message-content">${content}</div>
+            `;
+
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function showTyping() {
+            document.getElementById('typingIndicator').classList.add('active');
+        }
+
+        function hideTyping() {
+            document.getElementById('typingIndicator').classList.remove('active');
+        }
+
+        function sendQuickMessage(message) {
+            document.getElementById('messageInput').value = message;
+            sendMessage();
+        }
+
+
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心灵港湾 - 彩虹心屿</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(145deg, #fff7e8 0%, #ffe6f0 100%);
+            min-height: 100vh;
+            color: #4a3b2c;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 动态背景 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* 浮动装饰元素 */
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: floatShape 20s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            top: 20%;
+            right: 15%;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation-delay: -5s;
+        }
+
+        .shape:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            border-radius: 50%;
+            animation-delay: -10s;
+        }
+
+        .shape:nth-child(4) {
+            bottom: 15%;
+            right: 10%;
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+            border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+            animation-delay: -15s;
+        }
+
+        @keyframes floatShape {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-30px) rotate(90deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+            75% {
+                transform: translateY(-40px) rotate(270deg);
+            }
+        }
+
+        /* 顶部导航栏 */
+        .navbar {
+            background: rgba(255, 250, 240, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f8a35e, #e86f6f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .logo i {
+            font-size: 2rem;
+            animation: spin 10s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-item {
+            color: #b98f72;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            position: relative;
+            overflow: hidden;
+            display: inline-flex !important;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(249, 199, 110, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-item:hover::before {
+            left: 100%;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero区域 */
+        .hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(255, 250, 240, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+            animation: breathe 3s infinite alternate ease-in-out;
+        }
+
+        @keyframes breathe {
+            from { transform: scale(1); }
+            to { transform: scale(1.01); }
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f8a35e, #e86f6f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #b98f72;
+            margin-bottom: 1.5rem;
+        }
+
+        /* 内容区域 */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .option-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .option-card {
+            background: rgba(255, 250, 240, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 2px solid rgba(255, 200, 150, 0.3);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #f8a35e, #e86f6f, #f8a35e);
+            border-radius: 2rem 2rem 0 0;
+        }
+
+        .option-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(248, 163, 94, 0.2);
+        }
+
+        .option-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(248, 163, 94, 0.2), rgba(232, 111, 111, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f8a35e;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        .option-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #e08e5a;
+            margin-bottom: 0.8rem;
+        }
+
+        .option-desc {
+            color: #b98f72;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .content-card {
+            background: rgba(255, 250, 240, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid rgba(255, 200, 150, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #f8a35e, #e86f6f, #f8a35e);
+            border-radius: 2rem 2rem 0 0;
+        }
+
+        .content-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(248, 163, 94, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(248, 163, 94, 0.2), rgba(232, 111, 111, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f8a35e;
+            font-size: 1.8rem;
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .card-type {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .type-video {
+            background: linear-gradient(135deg, rgba(248, 163, 94, 0.15), rgba(232, 111, 111, 0.15));
+            color: #f8a35e;
+        }
+
+        .type-music {
+            background: linear-gradient(135deg, rgba(232, 111, 111, 0.15), rgba(248, 163, 94, 0.15));
+            color: #e86f6f;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #e08e5a;
+            margin-bottom: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .card-description {
+            color: #b98f72;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 2rem;
+            background: linear-gradient(135deg, #f8a35e, #e86f6f);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(248, 163, 94, 0.3);
+        }
+
+        .card-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(248, 163, 94, 0.4);
+        }
+
+        .card-link i {
+            font-size: 1rem;
+        }
+
+        /* 管理按钮 */
+        .manage-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            background: rgba(248, 163, 94, 0.1);
+            color: #f8a35e;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 1px solid rgba(248, 163, 94, 0.2);
+        }
+
+        .manage-btn:hover {
+            background: rgba(248, 163, 94, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(248, 163, 94, 0.3);
+        }
+
+        /* 模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(110, 70, 50, 0.5);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: rgba(255, 250, 240, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 2rem;
+            padding: 2.5rem;
+            max-width: 800px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 200, 150, 0.3);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.1);
+            animation: modalSlideIn 0.4s ease-out;
+            position: relative;
+            z-index: 10000;
+        }
+
+        /* 视频播放器样式 */
+        .video-player-content {
+            max-width: 1200px;
+            padding: 1.5rem;
+        }
+
+        .video-player-container {
+            width: 100%;
+            background: #000;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-player-container video {
+            width: 100%;
+            height: auto;
+            max-height: 70vh;
+            display: block;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #e08e5a;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg) scale(1.1);
+            color: #e86f6f;
+        }
+
+        .modal h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f8a35e, #e86f6f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .modal h2 i {
+            font-size: 1.5rem;
+        }
+
+        /* 表单样式 */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.6rem;
+            color: #e08e5a;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            border: 2px solid rgba(248, 163, 94, 0.2);
+            border-radius: 1rem;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #f8a35e;
+            box-shadow: 0 0 0 4px rgba(248, 163, 94, 0.2);
+            background: white;
+        }
+
+        textarea.form-input {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f8a35e, #e86f6f);
+            color: white;
+            box-shadow: 0 4px 15px rgba(248, 163, 94, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(248, 163, 94, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(248, 163, 94, 0.1);
+            color: #f8a35e;
+            border: 2px solid rgba(248, 163, 94, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(248, 163, 94, 0.2);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        /* 管理列表样式 */
+        .manage-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 1rem;
+            background: rgba(255, 250, 240, 0.5);
+            border-radius: 1rem;
+        }
+
+        .manage-item {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 200, 150, 0.2);
+            transition: all 0.3s;
+        }
+
+        .manage-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        .manage-item-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .manage-item-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(248, 163, 94, 0.2), rgba(232, 111, 111, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f8a35e;
+            font-size: 1.5rem;
+        }
+
+        .manage-item-info {
+            flex: 1;
+        }
+
+        .manage-item-title {
+            font-weight: 600;
+            color: #e08e5a;
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .manage-item-type {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .manage-item-desc {
+            color: #b98f72;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .manage-item-actions {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+        }
+
+        .delete-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 1rem;
+            background: rgba(255, 107, 107, 0.1);
+            color: #ff6b6b;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .delete-btn:hover {
+            background: rgba(255, 107, 107, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .manage-list {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+            border-radius: 2rem;
+            max-width: 800px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 200, 150, 0.4);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(255, 200, 150, 0.2);
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f8a35e, #e86f6f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .close-modal {
+            font-size: 2rem;
+            cursor: pointer;
+            color: #b98f72;
+            transition: all 0.3s;
+            padding: 0.5rem;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            color: #e86f6f;
+            transform: rotate(90deg);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            color: #e08e5a;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            border: 2px solid rgba(255, 200, 150, 0.3);
+            border-radius: 1rem;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #f8a35e;
+            box-shadow: 0 0 0 3px rgba(248, 163, 94, 0.2);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.8rem 1.5rem;
+            border-radius: 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f8a35e, #e86f6f);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(248, 163, 94, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 250, 240, 0.9);
+            color: #f8a35e;
+            border: 2px solid rgba(248, 163, 94, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(248, 163, 94, 0.1);
+        }
+
+        /* 管理列表 */
+        .manage-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 1.5rem;
+        }
+
+        .manage-item {
+            background: rgba(255, 250, 240, 0.95);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 200, 150, 0.2);
+            transition: all 0.3s;
+        }
+
+        .manage-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .manage-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .manage-item-title {
+            font-weight: 600;
+            color: #e08e5a;
+            font-size: 1.1rem;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #e86f6f;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: rgba(232, 111, 111, 0.1);
+            transform: scale(1.1);
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .manage-list {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-water"></i>
+            心灵港湾
+        </div>
+        <div class="nav-links">
+            <a href="home.html" class="nav-item">
+                <i class="fas fa-home"></i> 返回首页
+            </a>
+            <a href="#" class="nav-item" id="manageBtn" style="visibility: hidden;">
+                <i class="fas fa-cog"></i> 管理内容
+            </a>
+            <a href="#" class="nav-item" id="worksManageBtn" style="visibility: hidden;">
+                <i class="fas fa-palette"></i> 作品管理
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1><i class="fas fa-heart"></i> 心灵港湾</h1>
+            <p>在这里，你可以找到温暖的心理健康视频和舒缓的音乐，让心灵得到放松和滋养</p>
+        </div>
+
+        <div class="option-cards" id="optionCards" style="display: none;">
+            <div class="option-card" onclick="showManageModal()">
+                <div class="option-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+                <div class="option-title">内容管理</div>
+                <div class="option-desc">管理心理健康视频和音乐</div>
+            </div>
+            <div class="option-card" onclick="showWorksModal()">
+                <div class="option-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <div class="option-title">作品管理</div>
+                <div class="option-desc">管理学生作品展示</div>
+            </div>
+        </div>
+
+        <div class="content-grid" id="contentGrid">
+            <!-- 内容将通过JavaScript动态加载 -->
+        </div>
+    </div>
+
+    <!-- 添加内容模态框 -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title"><i class="fas fa-plus-circle"></i> 添加心灵港湾内容</h2>
+                <span class="close-modal" id="closeAddModal">&times;</span>
+            </div>
+            <form id="addForm">
+                <div class="form-group">
+                    <label for="title">标题</label>
+                    <input type="text" id="title" placeholder="请输入内容标题" required>
+                </div>
+                <div class="form-group">
+                    <label for="type">类型</label>
+                    <select id="type" required>
+                        <option value="video">视频</option>
+                        <option value="music">音乐</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="content">描述</label>
+                    <textarea id="content" rows="4" placeholder="请输入内容描述" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="url">资源链接（可选）</label>
+                    <input type="url" id="url" placeholder="请输入视频或音乐的链接">
+                </div>
+                <div class="form-group">
+                    <label for="file">或上传文件</label>
+                    <input type="file" id="file" accept="video/*,audio/*">
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit" class="btn btn-primary" id="submitAddBtn">
+                        <i class="fas fa-plus"></i> 添加内容
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="uploadBtn">
+                        <i class="fas fa-upload"></i> 上传文件
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 管理列表模态框 -->
+    <div id="manageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title"><i class="fas fa-list"></i> 管理心灵港湾内容</h2>
+                <span class="close-modal" id="closeManageModal">&times;</span>
+            </div>
+            <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                <button class="btn btn-primary" id="addContentBtn">
+                    <i class="fas fa-plus"></i> 添加内容
+                </button>
+                <button class="btn btn-secondary" id="uploadFileBtn">
+                    <i class="fas fa-upload"></i> 上传文件
+                </button>
+                <button class="btn btn-secondary" id="refreshBtn">
+                    <i class="fas fa-sync-alt"></i> 刷新
+                </button>
+            </div>
+            <div class="manage-list" id="manageList">
+                <!-- 内容将通过JavaScript动态加载 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 作品管理模态框 -->
+    <div id="worksModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title"><i class="fas fa-palette"></i> 作品管理</h2>
+                <span class="close-modal" id="closeWorksModal">&times;</span>
+            </div>
+            <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                <button class="btn btn-primary" id="addWorkBtn">
+                    <i class="fas fa-plus"></i> 添加作品
+                </button>
+                <button class="btn btn-secondary" id="refreshWorksBtn">
+                    <i class="fas fa-sync-alt"></i> 刷新
+                </button>
+            </div>
+            <div class="manage-list" id="worksList">
+                <!-- 作品列表将通过JavaScript动态加载 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加作品模态框 -->
+    <div id="addWorkModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title"><i class="fas fa-plus-circle"></i> 添加作品</h2>
+                <span class="close-modal" id="closeAddWorkModal">&times;</span>
+            </div>
+            <form id="addWorkForm">
+                <div class="form-group">
+                    <label for="workTitle">作品标题</label>
+                    <input type="text" id="workTitle" placeholder="请输入作品标题" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentName">学生姓名</label>
+                    <input type="text" id="studentName" placeholder="请输入学生姓名" required>
+                </div>
+                <div class="form-group">
+                    <label for="workDescription">作品描述</label>
+                    <textarea id="workDescription" rows="4" placeholder="请输入作品描述"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="workImageUrl">作品图片链接（可选）</label>
+                    <input type="url" id="workImageUrl" placeholder="请输入图片链接">
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> 添加作品
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 视频播放器模态框 -->
+    <div id="videoPlayerModal" class="modal">
+        <div class="modal-content video-player-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="videoPlayerTitle"><i class="fas fa-play-circle"></i> 视频播放</h2>
+                <span class="close-modal" id="closeVideoPlayer">&times;</span>
+            </div>
+            <div class="video-player-container">
+                <video id="videoPlayer" controls>
+                    您的浏览器不支持视频播放
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/api';
+        let currentUser = null;
+        let isTeacher = false;
+
+        // 检查登录状态
+        function checkLoginState() {
+            const userRole = localStorage.getItem('userRole');
+            const userName = localStorage.getItem('userName');
+
+            if (userRole && userName) {
+                currentUser = { name: userName, id: localStorage.getItem('userId') };
+                isTeacher = userRole === 'teacher';
+
+                // 教师显示管理按钮
+                if (isTeacher) {
+                    const manageBtn = document.getElementById('manageBtn');
+                    const worksManageBtn = document.getElementById('worksManageBtn');
+                    const optionCards = document.getElementById('optionCards');
+
+                    if (manageBtn) manageBtn.style.visibility = 'visible';
+                    if (worksManageBtn) worksManageBtn.style.visibility = 'visible';
+                    if (optionCards) optionCards.style.display = 'grid';
+                }
+            } else {
+                window.location.href = 'home.html';
+            }
+        }
+
+        // 加载心灵港湾内容
+        async function loadSoulHarborContent() {
+            try {
+                const res = await fetch(`${API_BASE}/soul-harbor`);
+                const data = await res.json();
+
+                if (data.success && data.data) {
+                    const contentGrid = document.getElementById('contentGrid');
+                    if (data.data.length === 0) {
+                        contentGrid.innerHTML = '<p style="text-align:center; color:#b98f72; padding: 2rem;">暂无内容</p>';
+                        return;
+                    }
+                    contentGrid.innerHTML = data.data.map(item => {
+                        const iconClass = item.type === 'video' ? 'fa-play-circle' : 'fa-music';
+                        const typeLabel = item.type === 'video' ? '视频' : '音乐';
+                        const typeClass = item.type === 'video' ? 'type-video' : 'type-music';
+
+                        // 检查是否是上传的本地文件
+                        const isLocalFile = item.url && item.url.startsWith('/uploads/');
+
+                        let mediaContent = '';
+                        if (item.url) {
+                            if (isLocalFile) {
+                                // 本地文件使用播放按钮
+                                if (item.type === 'video') {
+                                    mediaContent = `
+                                        <button class="btn btn-primary" onclick="playVideo('${item.url}', '${item.title}')">
+                                            <i class="fas fa-play-circle"></i> 播放视频
+                                        </button>
+                                    `;
+                                } else if (item.type === 'music') {
+                                    mediaContent = `
+                                        <div style="margin-top: 1rem;">
+                                            <audio controls style="width: 100%;">
+                                                <source src="${item.url}" type="audio/mpeg">
+                                                您的浏览器不支持音频播放
+                                            </audio>
+                                        </div>
+                                    `;
+                                }
+                            } else {
+                                // 外部链接使用链接按钮
+                                mediaContent = `
+                                    <a href="${item.url}" target="_blank" class="card-link">
+                                        <i class="fas fa-external-link-alt"></i> 查看资源
+                                    </a>
+                                `;
+                            }
+                        }
+
+                        return `
+                            <div class="content-card">
+                                <div class="card-header">
+                                    <div class="card-icon">
+                                        <i class="fas ${iconClass}"></i>
+                                    </div>
+                                    <span class="card-type ${typeClass}">${typeLabel}</span>
+                                </div>
+                                <div class="card-title">${item.title}</div>
+                                <div class="card-description">${item.content}</div>
+                                ${mediaContent}
+                            </div>
+                        `;
+                    }).join('');
+                }
+            } catch (err) {
+                console.error('加载心灵港湾内容失败:', err);
+                document.getElementById('contentGrid').innerHTML = '<p style="text-align:center; color:#e08e5a;">加载失败，请稍后重试</p>';
+            }
+        }
+
+        // 加载管理列表
+        async function loadManageList() {
+            try {
+                const res = await fetch(`${API_BASE}/soul-harbor`);
+                const data = await res.json();
+
+                if (data.success && data.data) {
+                    const manageList = document.getElementById('manageList');
+                    if (data.data.length === 0) {
+                        manageList.innerHTML = '<p style="text-align:center; color:#b98f72; padding: 1rem;">暂无内容</p>';
+                        return;
+                    }
+                    manageList.innerHTML = data.data.map(item => `
+                        <div class="manage-item">
+                            <div class="manage-item-header">
+                                <div class="manage-item-title">${item.title}</div>
+                                <button class="delete-btn" onclick="deleteContent(${item.id})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            <div style="color: #b98f72; font-size: 0.9rem;">
+                                类型: ${item.type === 'video' ? '视频' : '音乐'}<br>
+                                描述: ${item.content.substring(0, 100)}${item.content.length > 100 ? '...' : ''}
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch (err) {
+                console.error('加载管理列表失败:', err);
+                document.getElementById('manageList').innerHTML = '<p style="text-align:center; color:#e08e5a;">加载失败，请稍后重试</p>';
+            }
+        }
+
+        // 添加内容
+        async function addContent(e) {
+            e.preventDefault();
+
+            const title = document.getElementById('title').value.trim();
+            const type = document.getElementById('type').value;
+            const content = document.getElementById('content').value.trim();
+            const url = document.getElementById('url').value.trim();
+
+            if (!title || !content) {
+                alert('请填写标题和描述');
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/soul-harbor`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        title,
+                        type,
+                        content,
+                        url,
+                        createdBy: currentUser.name
+                    })
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    alert('添加成功！');
+                    document.getElementById('addForm').reset();
+                    document.getElementById('addModal').style.display = 'none';
+                    loadSoulHarborContent();
+                    loadManageList();
+                } else {
+                    alert(data.message || '添加失败');
+                }
+            } catch (err) {
+                console.error('添加内容失败:', err);
+                alert('添加失败，请稍后重试');
+            }
+        }
+
+        // 删除内容
+        async function deleteContent(id) {
+            if (!confirm('确定要删除这个内容吗？')) {
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/soul-harbor/${id}`, {
+                    method: 'DELETE'
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    alert('删除成功！');
+                    loadSoulHarborContent();
+                    loadManageList();
+                } else {
+                    alert(data.message || '删除失败');
+                }
+            } catch (err) {
+                console.error('删除内容失败:', err);
+                alert('删除失败，请稍后重试');
+            }
+        }
+
+        function showAddModal() {
+            // 关闭所有其他模态框
+            document.getElementById('manageModal').style.display = 'none';
+            document.getElementById('worksModal').style.display = 'none';
+            document.getElementById('addWorkModal').style.display = 'none';
+            document.getElementById('videoPlayerModal').style.display = 'none';
+
+            document.getElementById('addModal').style.display = 'flex';
+        }
+
+        function playVideo(url, title) {
+            const videoPlayer = document.getElementById('videoPlayer');
+            const videoPlayerTitle = document.getElementById('videoPlayerTitle');
+
+            videoPlayer.src = url;
+            videoPlayerTitle.innerHTML = `<i class="fas fa-play-circle"></i> ${title}`;
+            document.getElementById('videoPlayerModal').style.display = 'flex';
+
+            videoPlayer.play().catch(err => {
+                console.error('视频播放失败:', err);
+                alert('视频播放失败，请稍后重试');
+            });
+        }
+
+        function closeVideoPlayer() {
+            const videoPlayer = document.getElementById('videoPlayer');
+            videoPlayer.pause();
+            videoPlayer.src = '';
+            document.getElementById('videoPlayerModal').style.display = 'none';
+        }
+
+        function showManageModal() {
+            document.getElementById('manageModal').style.display = 'flex';
+            loadManageList();
+        }
+
+        function showWorksModal() {
+            document.getElementById('worksModal').style.display = 'flex';
+            loadWorksList();
+        }
+
+        function showAddWorkModal() {
+            // 关闭所有其他模态框
+            document.getElementById('manageModal').style.display = 'none';
+            document.getElementById('addModal').style.display = 'none';
+            document.getElementById('worksModal').style.display = 'none';
+
+            document.getElementById('addWorkModal').style.display = 'flex';
+        }
+
+        function closeModals() {
+            document.getElementById('addModal').style.display = 'none';
+            document.getElementById('manageModal').style.display = 'none';
+            document.getElementById('worksModal').style.display = 'none';
+            document.getElementById('addWorkModal').style.display = 'none';
+            closeVideoPlayer();
+        }
+
+        async function loadWorksList() {
+            try {
+                const res = await fetch(`${API_BASE}/works`);
+                const data = await res.json();
+
+                if (data.success && data.data) {
+                    const worksList = document.getElementById('worksList');
+                    worksList.innerHTML = data.data.map(item => `
+                        <div class="manage-item">
+                            <div class="manage-item-header">
+                                <div class="manage-item-title">${item.title}</div>
+                                <button class="delete-btn" onclick="deleteWork(${item.id})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            <div style="color: #b98f72; font-size: 0.9rem;">
+                                学生: ${item.studentName}<br>
+                                描述: ${item.description.substring(0, 100)}${item.description.length > 100 ? '...' : ''}
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    document.getElementById('worksList').innerHTML = '<p style="text-align:center; color:#e08e5a;">暂无作品</p>';
+                }
+            } catch (err) {
+                console.error('加载作品列表失败:', err);
+                document.getElementById('worksList').innerHTML = '<p style="text-align:center; color:#e08e5a;">加载失败，请稍后重试</p>';
+            }
+        }
+
+        async function deleteWork(id) {
+            if (!confirm('确定要删除这个作品吗？')) {
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/works/${id}`, {
+                    method: 'DELETE'
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    alert('删除成功！');
+                    loadWorksList();
+                } else {
+                    alert(data.message || '删除失败');
+                }
+            } catch (err) {
+                console.error('删除作品失败:', err);
+                alert('删除失败，请稍后重试');
+            }
+        }
+
+        async function addWork(e) {
+            e.preventDefault();
+
+            const title = document.getElementById('workTitle').value.trim();
+            const studentName = document.getElementById('studentName').value.trim();
+            const description = document.getElementById('workDescription').value.trim();
+            const imageUrl = document.getElementById('workImageUrl').value.trim();
+
+            if (!title || !studentName) {
+                alert('请填写作品标题和学生姓名');
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/works`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        title,
+                        studentName,
+                        description,
+                        imageUrl
+                    })
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    alert('添加成功！');
+                    document.getElementById('addWorkForm').reset();
+                    document.getElementById('addWorkModal').style.display = 'none';
+                    loadWorksList();
+                } else {
+                    alert(data.message || '添加失败');
+                }
+            } catch (err) {
+                console.error('添加作品失败:', err);
+                alert('添加失败，请稍后重试');
+            }
+        }
+
+        async function uploadFile() {
+            const fileInput = document.getElementById('file');
+            const file = fileInput.files[0];
+
+            if (!file) {
+                alert('请选择要上传的文件');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('title', document.getElementById('title').value.trim());
+            formData.append('type', document.getElementById('type').value);
+            formData.append('content', document.getElementById('content').value.trim());
+            formData.append('createdBy', currentUser.name);
+
+            try {
+                const res = await fetch(`${API_BASE}/soul-harbor/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    alert('上传成功！');
+                    document.getElementById('addForm').reset();
+                    document.getElementById('addModal').style.display = 'none';
+                    loadSoulHarborContent();
+                    loadManageList();
+                } else {
+                    alert(data.message || '上传失败');
+                }
+            } catch (err) {
+                console.error('上传文件失败:', err);
+                alert('上传失败，请稍后重试');
+            }
+        }
+
+
+        document.getElementById('closeAddModal').addEventListener('click', closeModals);
+        document.getElementById('closeManageModal').addEventListener('click', closeModals);
+        document.getElementById('closeWorksModal').addEventListener('click', closeModals);
+        document.getElementById('closeAddWorkModal').addEventListener('click', closeModals);
+        document.getElementById('closeVideoPlayer').addEventListener('click', closeVideoPlayer);
+        document.getElementById('addForm').addEventListener('submit', addContent);
+        document.getElementById('addWorkForm').addEventListener('submit', addWork);
+        document.getElementById('uploadFileBtn').addEventListener('click', uploadFile);
+        document.getElementById('uploadBtn').addEventListener('click', uploadFile);
+        document.getElementById('addContentBtn').addEventListener('click', showAddModal);
+        document.getElementById('manageBtn').addEventListener('click', showManageModal);
+        document.getElementById('refreshBtn').addEventListener('click', () => {
+            loadSoulHarborContent();
+            loadManageList();
+        });
+        document.getElementById('worksManageBtn').addEventListener('click', showWorksModal);
+        document.getElementById('refreshWorksBtn').addEventListener('click', loadWorksList);
+        document.getElementById('addWorkBtn').addEventListener('click', showAddWorkModal);
+
+
+        window.addEventListener('click', (e) => {
+            if (e.target === document.getElementById('addModal')) {
+                document.getElementById('addModal').style.display = 'none';
+            }
+            if (e.target === document.getElementById('manageModal')) {
+                document.getElementById('manageModal').style.display = 'none';
+            }
+            if (e.target === document.getElementById('worksModal')) {
+                document.getElementById('worksModal').style.display = 'none';
+            }
+            if (e.target === document.getElementById('addWorkModal')) {
+                document.getElementById('addWorkModal').style.display = 'none';
+            }
+            if (e.target === document.getElementById('videoPlayerModal')) {
+                closeVideoPlayer();
+            }
+        });
+
+
+        checkLoginState();
+        loadSoulHarborContent();
+    </script>
+</body>
+</html>
